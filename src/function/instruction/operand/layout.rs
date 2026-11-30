@@ -83,8 +83,9 @@ impl InstructionLayout {
         for operand in specification {
             match operand {
                 OperandType::Opcode(size) => {
-                    // The minimum is 6 because there are 38 instructions in Lua 5.1, so we need a
-                    // minimum of `ceil(log2(38))` bits to represent them all.
+                    // The minimum is 6 because there are 38 instructions in Lua
+                    // 5.1, so we need a minimum of
+                    // `ceil(log2(38))` bits to represent them all.
                     if !(6..32).contains(&size) || opcode.is_some() {
                         return Err(LunifyError::InvalidInstructionLayout);
                     }
@@ -93,8 +94,8 @@ impl InstructionLayout {
                     offset += size;
                 }
                 OperandType::A(size) => {
-                    // The minimum is 7 because A needs to be able to hold values up to
-                    // Lua 5.1 `MAXSTACK`.
+                    // The minimum is 7 because A needs to be able to hold
+                    // values up to Lua 5.1 `MAXSTACK`.
                     if !(7..32).contains(&size) || a.is_some() {
                         return Err(LunifyError::InvalidInstructionLayout);
                     }
@@ -103,8 +104,9 @@ impl InstructionLayout {
                     offset += size;
                 }
                 OperandType::B(size) => {
-                    // The minimum is 8 because B needs to be able to hold values up to
-                    // Lua 5.1 `MAXSTACK`, plus an additional bit for constant values.
+                    // The minimum is 8 because B needs to be able to hold
+                    // values up to Lua 5.1 `MAXSTACK`, plus
+                    // an additional bit for constant values.
                     if !(8..32).contains(&size) || b.is_some() {
                         return Err(LunifyError::InvalidInstructionLayout);
                     }
@@ -113,8 +115,9 @@ impl InstructionLayout {
                     offset += size;
                 }
                 OperandType::C(size) => {
-                    // The minimum is 8 because C needs to be able to hold values up to
-                    // Lua 5.1 `MAXSTACK`, plus an additional bit for constant values.
+                    // The minimum is 8 because C needs to be able to hold
+                    // values up to Lua 5.1 `MAXSTACK`, plus
+                    // an additional bit for constant values.
                     if !(8..32).contains(&size) || c.is_some() {
                         return Err(LunifyError::InvalidInstructionLayout);
                     }

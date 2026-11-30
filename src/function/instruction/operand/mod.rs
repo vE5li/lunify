@@ -210,9 +210,9 @@ mod tests {
     #[test]
     fn c_const_lua51() {
         let mut settings = Settings::default();
-        // Set the size of B for Lua 5.1 to something smaller than the size of B for
-        // output, so we can test that the constant bit is cleared and set
-        // correctly.
+        // Set the size of B for Lua 5.1 to something smaller than the size of B
+        // for output, so we can test that the constant bit is cleared
+        // and set correctly.
         settings.lua51.layout.b.size = 5;
 
         asymmetric_operand_test::<_, lua51::Instruction>(

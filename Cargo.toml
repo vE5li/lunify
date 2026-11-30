@@ -12,10 +12,10 @@ keywords = ["bytecode", "lua"]
 categories = ["encoding"]
 include = ["/LICENSE.md", "/README.md", "/src/**/*.rs", "/test_files/*.luab"]
 
-[dependencies]
-mlua = { version = "0.12.2", features = ["lua51", "vendored"], optional = true }
-serde = { version = "1.0.229", features = ["serde_derive"], optional = true }
-
 [features]
 debug = []
 integration = ["mlua"]
+
+[dependencies]
+mlua = { version = "0.12.2", features = ["lua51", "vendored"], optional = true }
+serde = { version = "1.0.229", features = ["serde_derive"], optional = true }

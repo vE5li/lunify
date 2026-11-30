@@ -231,8 +231,8 @@ impl Function {
             let local_variables = Self::get_local_variables(byte_stream)?;
             let upvalues = Self::get_upvalues(byte_stream)?;
 
-            // Convert from the input Lua 5.1 byte code to the desired output Lua 5.1
-            // byte code.
+            // Convert from the input Lua 5.1 byte code to the desired output
+            // Lua 5.1 byte code.
             let (instructions, line_info) = convert(instructions, line_info, &mut maximum_stack_size, settings)?;
             let instructions = Self::strip_instructions(instructions, settings)?;
 
@@ -246,8 +246,9 @@ impl Function {
             let instructions = Self::get_instructions(byte_stream, settings, &settings.lua50.layout)?;
 
             if is_variadic != 0 {
-                // Lua 5.1 uses an addition flag called `VARARG_ISVARARG` for variadic functions
-                // which we need to set, otherwise the function will be invalid.
+                // Lua 5.1 uses an addition flag called `VARARG_ISVARARG` for
+                // variadic functions which we need to set,
+                // otherwise the function will be invalid.
                 is_variadic |= 2;
             }
 

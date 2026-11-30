@@ -40,8 +40,9 @@ pub(crate) fn convert(
                     _ => offset,
                 };
 
-                // Good case: we are on the first page and the number of entries is smaller than
-                // either `LFIELDS_PER_FLUSH`, meaning we can just insert a `SETLIST`
+                // Good case: we are on the first page and the number of entries
+                // is smaller than either `LFIELDS_PER_FLUSH`,
+                // meaning we can just insert a `SETLIST`
                 // instruction without any modification to the previous code.
                 if page == 0 && flat_index <= u64::min(settings.lua51.fields_per_flush, settings.output.fields_per_flush) {
                     builder.instruction(lua51::Instruction::SetList {
@@ -51,17 +52,22 @@ pub(crate) fn convert(
                     continue;
                 }
 
-                // Go back until we find some instruction that moves data to a stack position
-                // that is the same as our A, because that is where the setup starts.
+                // Go back until we find some instruction that moves data to a
+                // stack position that is the same as our A,
+                // because that is where the setup starts.
                 for instruction_index in (0..(builder.get_program_counter() - 1)).rev() {
                     let instruction = builder.get_instruction(instruction_index);
 
-                    // It might technically be possible for the element on slot A to be on the stack
-                    // already before any instructions if it is a parameter to a function call. So
-                    // we make sure that at least the first instruction will always match.
-                    // I am unsure that code like this can actually be emitted by the Lua compiler,
-                    // because any assignment of a table should start with a `NEWTABLE` instruction,
-                    // but better safe than sorry.
+                    // It might technically be possible for the element on slot
+                    // A to be on the stack already before
+                    // any instructions if it is a parameter to a function call.
+                    // So we make sure that at least the
+                    // first instruction will always match.
+                    // I am unsure that code like this can actually be emitted
+                    // by the Lua compiler, because any
+                    // assignment of a table should start with a `NEWTABLE`
+                    // instruction, but better safe than
+                    // sorry.
                     if matches!(instruction.stack_destination(), Some(destination) if destination.start == a) || instruction_index == 0 {
                         // Should either be `NEWTABLE` or `SETLIST`.
                         if let lua51::Instruction::SetList { mode: BC(b, c), .. } = *instruction {
@@ -71,7 +77,8 @@ pub(crate) fn convert(
                             // Remove the `SETLIST` instruction.
                             builder.remove_instruction(instruction_index);
 
-                            // Go back up the stack and update the stack positions.
+                            // Go back up the stack and update the stack
+                            // positions.
                             let mut instruction_index = instruction_index;
                             while instruction_index < builder.get_program_counter() {
                                 let instruction = builder.get_instruction(instruction_index);

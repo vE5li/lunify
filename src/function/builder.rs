@@ -121,9 +121,10 @@ impl FunctionBuilder {
         println!("\n======== Output ========");
 
         for context_index in 0..self.contexts.len() {
-            // The stack positions might have changed significantly, so go over every
-            // instruction and make sure that the maximum stack size is big enough. If the
-            // stack had to be popped out too much in the conversion, we return
+            // The stack positions might have changed significantly, so go over
+            // every instruction and make sure that the maximum
+            // stack size is big enough. If the stack had to be
+            // popped out too much in the conversion, we return
             // an error. We also know that values on the stack will only be used
             // after they have been put there by anther instruction, meaning if
             // we make space for the instructions that push the values onto the
